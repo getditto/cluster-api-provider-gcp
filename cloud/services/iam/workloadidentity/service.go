@@ -25,6 +25,7 @@ import (
 )
 
 const (
+	// Location is the IAM location for workload identity pools.
 	Location = "global"
 )
 
@@ -48,6 +49,7 @@ type Service struct {
 
 var _ cloud.Reconciler = &Service{}
 
+// New creates the workload identity service for the cluster scope.
 func New(scope Scope) *Service {
 	if scope.IAMService() == nil {
 		log.Fatalln("IAMService is nil")

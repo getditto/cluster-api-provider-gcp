@@ -56,9 +56,7 @@ func (s *Service) reconcilePool(ctx context.Context) error {
 			return fmt.Errorf("failed to get WI pool: %w", err)
 		}
 	} else {
-
-		// TODO: check if it in DELETED state
-
+		// Leave existing pools as-is, including pools pending permanent deletion.
 		log.V(2).Info("WI Pool found, skipping create")
 	}
 	return nil
@@ -91,6 +89,6 @@ func (s *Service) reconcileProvider(ctx context.Context) error {
 }
 
 // Delete implements cloud.Reconciler.
-func (s *Service) Delete(ctx context.Context) error {
+func (s *Service) Delete(_ context.Context) error {
 	return nil
 }

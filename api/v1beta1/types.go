@@ -382,6 +382,7 @@ type Bucket struct {
 	Name string `json:"name"`
 }
 
+// WorkloadIdentityFederation configures identity federation for the cluster.
 type WorkloadIdentityFederation struct {
 	// Enabled indicates whether Workload Identity Federation is enabled for this cluster.
 	// +optional

@@ -14,5 +14,5 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Package storage implements reconciler for cloud stroage.
+// Package storage implements reconciler for cloud storage.
 package storage
