@@ -13,7 +13,7 @@ type workloadIdentityPoolsInterface interface {
 	DeletePool(ctx context.Context, id string) error
 }
 
-// createWorkloadIdentityPool creates a new workload identity pool
+// InsertPool creates a workload identity pool.
 func (s *Service) InsertPool(_ context.Context, spec *iam.WorkloadIdentityPool) error {
 	_, err := s.widp.Create(s.parent(), spec).WorkloadIdentityPoolId(spec.Name).Do()
 	if err != nil {
@@ -24,7 +24,7 @@ func (s *Service) InsertPool(_ context.Context, spec *iam.WorkloadIdentityPool) 
 }
 
 // GetPool implements workloadIdentityPoolsInterface.
-func (s *Service) GetPool(ctx context.Context, id string) (*iam.WorkloadIdentityPool, error) {
+func (s *Service) GetPool(_ context.Context, id string) (*iam.WorkloadIdentityPool, error) {
 	pool, err := s.widp.Get(fmt.Sprintf("%s/workloadIdentityPools/%s", s.parent(), id)).Do()
 	if err != nil {
 		return nil, err
@@ -34,7 +34,7 @@ func (s *Service) GetPool(ctx context.Context, id string) (*iam.WorkloadIdentity
 }
 
 // DeletePool implements workloadIdentityPoolsInterface.
-func (s *Service) DeletePool(ctx context.Context, id string) error {
+func (s *Service) DeletePool(_ context.Context, id string) error {
 	_, err := s.widp.Delete(fmt.Sprintf("%s/workloadIdentityPools/%s", s.parent(), id)).Do()
 	if err != nil {
 		return fmt.Errorf("failed to delete workload identity pool: %w", err)

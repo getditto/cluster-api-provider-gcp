@@ -498,7 +498,7 @@ func (s *ClusterScope) WorkloadIdentityProviderSpec() *iam.WorkloadIdentityPoolP
 		return nil
 	}
 
-	providerName := fmt.Sprintf("capg-%s", s.Name())
+	providerName := "capg-" + s.Name()
 
 	return &iam.WorkloadIdentityPoolProvider{
 		Name:        providerName,
@@ -518,10 +518,14 @@ func (s *ClusterScope) WorkloadIdentityProviderSpec() *iam.WorkloadIdentityPoolP
 	}
 }
 
+// IssuerUri returns the cluster's OIDC issuer URI.
+//
+//nolint:revive,stylecheck // Preserve the exported name on the v1.9 release branch.
 func (s *ClusterScope) IssuerUri() string {
 	return fmt.Sprintf("https://storage.googleapis.com/%s/%s", s.GCPCluster.Spec.Bucket.Name, s.Name())
 }
 
+// ProjectNumber returns the numeric identifier of the cluster's GCP project.
 func (s *ClusterScope) ProjectNumber() (int64, error) {
 	project, err := s.GCPServices.CloudResourceManager.Projects.Get(s.Project()).Do()
 	if err != nil {
